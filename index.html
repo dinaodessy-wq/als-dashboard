@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALS Holistic Excellence Platform</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --navy:#0d2137; --navy2:#14304d; --gold:#c9a227; --gold-l:#f6ecc9;
+  --bg:#f2f5f9; --card:#fff; --line:#e2e8f0; --txt:#1c2b3a; --mut:#68788c;
+  --green:#189a63; --green-l:#e0f4ea; --red:#cf3f2c; --red-l:#fbe6e2;
+  --amber:#d98d06; --amber-l:#fdf1d8; --blue:#2563a8; --purple:#7a3fa8;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,'Cairo',sans-serif}
+body{background:var(--bg);color:var(--txt);font-size:14.5px}
+button{cursor:pointer;font-family:inherit} input,select,textarea{font-family:inherit}
+
+/* ---- Login ---- */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--navy),var(--navy2) 55%,#1d4468)}
+.login-box{background:#fff;border-radius:18px;padding:40px 44px;max-width:560px;width:94%;
+  box-shadow:0 24px 70px rgba(0,0,0,.4);text-align:center}
+.emblem{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;
+  background:radial-gradient(circle at 35% 30%,#ecd486,var(--gold));display:flex;align-items:center;justify-content:center;
+  font-size:36px}
+.login-box h1{font-size:21px;color:var(--navy)}
+.login-box p.sub{color:var(--mut);margin:6px 0 24px;font-size:13px}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role-card{border:1.5px solid var(--line);border-radius:13px;padding:17px 10px;background:#fbfcfe;transition:.15s}
+.role-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 18px rgba(201,162,39,.2)}
+.role-card .ic{font-size:27px;margin-bottom:6px}
+.role-card b{display:block;color:var(--navy);font-size:14px}
+.role-card small{color:var(--mut);font-size:11.5px}
+.lang-pill{margin-top:20px;background:none;border:1px solid var(--line);border-radius:20px;padding:6px 20px;color:var(--mut)}
+
+/* ---- Shell ---- */
+#app{display:none;min-height:100vh}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:13px;padding:10px 22px;position:sticky;top:0;z-index:50}
+.emblem-s{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ecd486,var(--gold));
+  display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+header .ttl b{font-size:15.5px;display:block;line-height:1.25}
+header .ttl span{font-size:11.5px;opacity:.75}
+header .grow{flex:1}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:18px;padding:5px 14px;font-size:12.5px}
+header select{background:var(--navy2);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 10px;font-size:12.5px;max-width:190px}
+.hbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:6px 13px;font-size:12.5px}
+.layout{display:flex;min-height:calc(100vh - 60px)}
+nav.side{width:232px;background:#fff;border-inline-end:1px solid var(--line);padding:16px 10px;flex-shrink:0}
+nav.side .sec{font-size:10.5px;color:#9aa8b8;letter-spacing:.6px;margin:14px 12px 6px;text-transform:uppercase}
+nav.side button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;padding:10px 13px;border-radius:10px;color:var(--mut);font-size:13.8px;text-align:start;margin-bottom:2px}
+nav.side button.on{background:var(--navy);color:#fff}
+nav.side button:hover:not(.on){background:#eef2f7}
+main{flex:1;padding:22px 26px;max-width:1330px}
+h2.pg{font-size:19px;color:var(--navy)}
+p.pgsub{color:var(--mut);font-size:13px;margin:3px 0 18px}
+@media(max-width:920px){nav.side{display:none}.grid2,.grid3{grid-template-columns:1fr!important}}
+
+/* ---- Cards ---- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.kpi .v{font-size:25px;font-weight:800;color:var(--navy)}
+.kpi .l{font-size:12px;color:var(--mut);margin-top:2px}
+.kpi .d{font-size:11px;font-weight:700;margin-top:4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.card h3{font-size:14.5px;color:var(--navy);margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+/* ---- Hero ---- */
+.hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 70%,#1d4468);border-radius:16px;color:#fff;
+  padding:20px 24px;display:flex;gap:26px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.gauge-wrap{position:relative;width:150px;height:150px;flex-shrink:0}
+.gauge-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge-c b{font-size:31px}
+.gauge-c span{font-size:10.5px;opacity:.8}
+.hero .ht{flex:1;min-width:230px}
+.hero .ht h2{font-size:18px;margin-bottom:3px}
+.hero .ht p{font-size:12.5px;opacity:.8;margin-bottom:12px}
+.dom-strip{display:flex;gap:9px;flex-wrap:wrap}
+.dom-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:7px 12px;min-width:106px}
+.dom-pill .dn{font-size:10.5px;opacity:.85}
+.dom-pill .dv{font-size:17px;font-weight:800}
+.dom-pill .bar{height:4px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:5px;overflow:hidden}
+.dom-pill .bar i{display:block;height:100%;border-radius:3px}
+
+/* ---- Domain cards ---- */
+.dom-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:15px 17px}
+.dom-card .h{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.dom-card .h .ic{font-size:20px}
+.dom-card .h b{color:var(--navy);font-size:13.8px;flex:1}
+.rag{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.rag-g{background:var(--green)}.rag-a{background:var(--amber)}.rag-r{background:var(--red)}
+.dom-card .sc{font-size:23px;font-weight:800;color:var(--navy)}
+.dom-card .mini{font-size:11.5px;color:var(--mut);margin-top:3px}
+
+/* ---- Tables ---- */
+table{width:100%;border-collapse:collapse;font-size:13.3px}
+th{background:#f0f3f8;color:var(--navy);padding:8px 9px;text-align:start;font-size:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 9px;border-bottom:1px solid #eef1f6;vertical-align:middle}
+tr:hover td{background:#fafbfd}
+.badge{display:inline-block;border-radius:14px;padding:3px 11px;font-size:11.5px;font-weight:600}
+.b-draft{background:#eceff3;color:#5a6a7c}.b-submitted{background:#e3edf9;color:var(--blue)}
+.b-committee{background:#fdf1dc;color:var(--amber)}.b-assessment{background:#efe4f7;color:var(--purple)}
+.b-completed{background:var(--green-l);color:var(--green)}
+.rag-chip{border-radius:12px;padding:3px 11px;font-size:11.5px;font-weight:700}
+.rc-g{background:var(--green-l);color:var(--green)}.rc-a{background:var(--amber-l);color:var(--amber)}.rc-r{background:var(--red-l);color:var(--red)}
+.trend-up{color:var(--green);font-weight:700}.trend-dn{color:var(--red);font-weight:700}.trend-fl{color:var(--mut)}
+
+/* ---- KPI entry ---- */
+.dom-head{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:12px 12px 0 0;padding:12px 16px;margin-top:22px}
+.dom-head .ic{font-size:19px}
+.dom-head b{flex:1;font-size:14.5px}
+.dom-head .w{background:var(--gold);color:var(--navy);border-radius:12px;padding:2px 12px;font-size:11.5px;font-weight:700}
+.dom-body{border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;background:#fff;padding:6px 14px 14px;overflow-x:auto}
+.kpi-row{display:grid;grid-template-columns:minmax(210px,1.5fr) 90px repeat(3,74px) 92px 92px 100px 90px;gap:9px;align-items:center;
+  padding:9px 4px;border-bottom:1px solid #eef1f6;min-width:940px}
+.kpi-row.headr{font-size:11px;color:var(--mut);font-weight:700;border-bottom:1.5px solid var(--line)}
+.kpi-row .knm{font-size:13.2px;color:var(--navy);font-weight:600}
+.kpi-row .knm small{display:block;color:var(--mut);font-weight:400;font-size:11px}
+.kpi-row input{width:100%;padding:6px 7px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-align:center}
+.kpi-row input:disabled{background:#f4f6f9;color:#93a1b0;border-color:#edf0f4}
+.hist{font-size:12.5px;color:var(--mut);text-align:center}
+.spark{height:26px;width:88px}
+.att{font-weight:800;text-align:center}
+.addk{background:#f8fafc;border:1.5px dashed #c4cfdc;border-radius:12px;padding:15px;margin-top:16px}
+.addk .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:11.5px;color:var(--mut)}
+.fld input,.fld select,.fld textarea{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.btn{border:none;border-radius:10px;padding:10px 20px;font-size:13.5px;font-weight:700}
+.btn-p{background:var(--gold);color:var(--navy)}.btn-s{background:var(--navy);color:#fff}
+.btn-o{background:#fff;border:1.5px solid var(--line);color:var(--mut)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-x{background:none;border:none;color:var(--red);font-size:14px}
+
+/* ---- Heatmap ---- */
+.hm td{text-align:center;font-weight:700;border:2px solid #fff;border-radius:6px;font-size:12.8px}
+.hm th{text-align:center}
+.hm td.name{text-align:start;font-weight:600;color:var(--navy);background:#fff!important}
+
+/* ---- Scorecard (award) ---- */
+.pillar-h{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:12px 12px 0 0;padding:12px 16px;margin-top:20px}
+.pillar-h .w{background:var(--gold);color:var(--navy);border-radius:12px;padding:2px 12px;font-size:12px;font-weight:700}
+.crit{border:1px solid var(--line);border-top:none;background:#fff;padding:13px 16px}
+.crit:last-of-type{border-radius:0 0 12px 12px}
+.crit .row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crit .nm{font-weight:700;color:var(--navy);flex:1;min-width:200px;font-size:13.5px}
+.goal-chip{background:var(--gold-l);color:#7a6210;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600}
+.wchip{background:#eef2f7;color:var(--mut);border-radius:12px;padding:2px 10px;font-size:11px}
+.crit .inputs{display:flex;gap:13px;flex-wrap:wrap;margin-top:10px;align-items:flex-end}
+.crit input[type=number]{width:88px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.crit input[type=number]:disabled{background:#f2f4f7;color:#8a97a5}
+.crit textarea{width:100%;min-height:46px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.docs{margin-top:10px;background:#f8fafc;border:1px dashed #c8d2de;border-radius:10px;padding:10px 12px}
+.docs .dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.docs .dhead span{font-size:12px;color:var(--mut);font-weight:600}
+.upl-btn{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:12px;display:inline-block;cursor:pointer}
+.doc-item{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:4px 0}
+.stepper{display:flex;margin:14px 0 20px;flex-wrap:wrap}
+.step{flex:1;min-width:105px;text-align:center;position:relative;padding-top:26px;font-size:12px;color:var(--mut)}
+.step::before{content:'';width:18px;height:18px;border-radius:50%;background:#dfe5ec;border:3px solid #fff;box-shadow:0 0 0 1.5px #cbd4de;position:absolute;top:0;inset-inline-start:calc(50% - 9px)}
+.step::after{content:'';position:absolute;top:8px;inset-inline-start:calc(50% + 12px);width:calc(100% - 24px);height:2.5px;background:#dfe5ec}
+.step:last-child::after{display:none}
+.step.done::before{background:var(--green);box-shadow:0 0 0 1.5px var(--green)}
+.step.done::after{background:var(--green)}
+.step.cur::before{background:var(--gold);box-shadow:0 0 0 1.5px var(--gold)}
+.step.cur{color:var(--navy);font-weight:700}
+.note{background:#fdf6e3;border:1px solid #ecd9a0;border-radius:10px;padding:11px 14px;font-size:13px;color:#7a6210;margin-bottom:14px}
+.alert-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;margin-bottom:7px;font-size:13px}
+.al-r{background:var(--red-l)}.al-a{background:var(--amber-l)}
+.small-mut{font-size:12px;color:var(--mut)}
+.gap-chip{border-radius:12px;padding:2px 10px;font-size:11.5px;font-weight:700}
+.gap-pos{background:var(--green-l);color:var(--green)}.gap-neg{background:var(--red-l);color:var(--red)}
+canvas.big{max-height:300px}
+.medal{font-weight:700}
+.score-big{font-weight:800;color:var(--navy)}
+.actions{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+.goal-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.goal-box{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fbfcfe}
+.goal-box b{color:var(--navy);font-size:13.5px;display:block;margin-bottom:4px}
+.goal-box span{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="login-box">
+    <div class="emblem">🏅</div>
+    <h1 id="lg-title"></h1>
+    <p class="sub" id="lg-sub"></p>
+    <div class="role-grid">
+      <button class="role-card" onclick="enter('admin')"><div class="ic">🛡️</div><b id="r-admin"></b><small id="rs-admin"></small></button>
+      <button class="role-card" onclick="enter('leader')"><div class="ic">🏫</div><b id="r-leader"></b><small id="rs-leader"></small></button>
+      <button class="role-card" onclick="enter('committee')"><div class="ic">👥</div><b id="r-committee"></b><small id="rs-committee"></small></button>
+      <button class="role-card" onclick="enter('assessor')"><div class="ic">🔍</div><b id="r-assessor"></b><small id="rs-assessor"></small></button>
+    </div>
+    <button class="lang-pill" onclick="toggleLang()">English / العربية</button>
+  </div>
+</div>
+
+<div id="app">
+  <header class="top">
+    <div class="emblem-s">🏅</div>
+    <div class="ttl"><b id="h-title"></b><span id="h-sub"></span></div>
+    <div class="grow"></div>
+    <span class="chip" id="h-cycle"></span>
+    <span class="chip" id="h-role"></span>
+    <select id="schoolSel" onchange="state.school=this.value;render()" style="display:none"></select>
+    <button class="hbtn" onclick="toggleLang()" id="h-lang"></button>
+    <button class="hbtn" onclick="logout()" id="h-out"></button>
+  </header>
+  <div class="layout">
+    <nav class="side" id="nav"></nav>
+    <main id="main"></main>
+  </div>
+</div>
+
+<script>
+/* ============ TRANSLATIONS ============ */
+const T={
+appTitle:{ar:'منصة ALS للتميز المدرسي الشامل',en:'ALS Holistic School Excellence Platform'},
+appSub:{ar:'الأداء الشامل + جائزة التميز — على غرار جائزة مصر للتميز الحكومي',en:'Holistic performance + excellence award — modeled on Egypt Gov. Excellence Award'},
+loginSub:{ar:'اختر دورك للدخول إلى المنصة',en:'Select your role to enter the platform'},
+cycle:{ar:'العام الدراسي 2026/2027',en:'AY 2026/2027'},
+admin:{ar:'إدارة الشبكة',en:'Network Admin'},adminS:{ar:'إشراف كامل وتحليلات الشبكة',en:'Full oversight & network analytics'},
+leader:{ar:'قائد المدرسة',en:'School Leader'},leaderS:{ar:'إدخال المؤشرات والوثائق والتقييم الذاتي',en:'Enter KPIs, evidence & self-assessment'},
+committee:{ar:'اللجنة الداخلية',en:'Internal Committee'},committeeS:{ar:'المراجعة الداخلية',en:'Internal review'},
+assessor:{ar:'المقيّم الخارجي',en:'External Assessor'},assessorS:{ar:'التقييم النهائي المعتمد',en:'Final certified assessment'},
+logout:{ar:'خروج',en:'Logout'},lang:{ar:'English',en:'العربية'},
+secPerf:{ar:'الأداء الشامل',en:'Holistic Performance'},secAward:{ar:'جائزة التميز',en:'Excellence Award'},
+nOverview:{ar:'اللوحة التنفيذية',en:'Executive Overview'},nKpis:{ar:'إدخال المؤشرات KPIs',en:'KPI Data Entry'},
+nTrends:{ar:'الاتجاهات والتحليل',en:'Trends & Analysis'},nScore:{ar:'بطاقة التقييم',en:'Award Scorecard'},
+nDocs:{ar:'ملف الوثائق',en:'Evidence File'},nTrack:{ar:'تتبع الحالة',en:'Award Tracking'},
+nNetwork:{ar:'لوحة الشبكة',en:'Network Dashboard'},nHeat:{ar:'الخريطة الحرارية',en:'Heatmap'},
+nSchools:{ar:'المدارس',en:'Schools'},nGoals:{ar:'الإطار الاستراتيجي',en:'Strategic Framework'},
+holIndex:{ar:'مؤشر التميز الشامل',en:'Holistic Excellence Index'},
+outOf:{ar:'من 100',en:'out of 100'},
+kSchools:{ar:'المدارس المشاركة',en:'Schools'},kOnTrack:{ar:'مؤشرات على المسار',en:'KPIs On Track'},
+kAtRisk:{ar:'مؤشرات متعثرة',en:'KPIs At Risk'},kDocs:{ar:'وثائق مرفوعة',en:'Documents'},
+kAvgIdx:{ar:'متوسط المؤشر الشامل',en:'Avg Holistic Index'},kAward:{ar:'متوسط نتيجة الجائزة',en:'Avg Award Score'},
+domPerf:{ar:'الأداء حسب المجالات الستة',en:'Performance by the Six Domains'},
+alerts:{ar:'تنبيهات المؤشرات المتعثرة',en:'At-Risk KPI Alerts'},noAlerts:{ar:'✅ لا توجد مؤشرات متعثرة — أداء ممتاز',en:'✅ No at-risk KPIs — excellent performance'},
+trendTitle:{ar:'تطور المؤشر عبر الأعوام',en:'KPI Trend Across Years'},
+domTrend:{ar:'تطور مجالات الأداء',en:'Domain Performance Trend'},
+selDom:{ar:'اختر المجال',en:'Select domain'},selKpi:{ar:'اختر المؤشر',en:'Select KPI'},
+th_kpi:{ar:'المؤشر',en:'KPI'},th_unit:{ar:'الوحدة',en:'Unit'},th_target:{ar:'المستهدف',en:'Target'},
+th_actual:{ar:'الفعلي الحالي',en:'Current Actual'},th_att:{ar:'نسبة التحقق',en:'Attainment'},
+th_rag:{ar:'الحالة',en:'Status'},th_trendC:{ar:'الاتجاه',en:'Trend'},
+kpiHint:{ar:'أدخل القيم الفعلية والمستهدفة لكل مؤشر ضمن النهج الشامل للمدرسة. تُحدَّث الحالة والاتجاه تلقائيًا. يمكنك أيضًا إضافة مؤشرات خاصة بمدرستك.',en:'Enter actuals and targets for each KPI within the school holistic approach. Status and trend update automatically. You can also add school-specific KPIs.'},
+lowerBetter:{ar:'الأقل أفضل',en:'lower is better'},
+addKpi:{ar:'➕ إضافة مؤشر خاص بالمدرسة',en:'➕ Add a school-specific KPI'},
+akName:{ar:'اسم المؤشر (عربي)',en:'KPI name (Arabic)'},akNameEn:{ar:'اسم المؤشر (إنجليزي)',en:'KPI name (English)'},
+akDom:{ar:'المجال',en:'Domain'},akUnit:{ar:'الوحدة',en:'Unit'},akDir:{ar:'الأفضل',en:'Better'},
+dirUp:{ar:'الأعلى أفضل',en:'Higher'},dirDn:{ar:'الأقل أفضل',en:'Lower'},
+akAdd:{ar:'إضافة المؤشر',en:'Add KPI'},custom:{ar:'مخصص',en:'custom'},
+saveKpis:{ar:'💾 حفظ المؤشرات',en:'💾 Save KPIs'},savedOk:{ar:'تم الحفظ بنجاح',en:'Saved successfully'},
+heatTitle:{ar:'الخريطة الحرارية: المدارس × المجالات',en:'Heatmap: Schools × Domains'},
+heatSub:{ar:'درجة كل مجال (0–100) محسوبة من نسب تحقق مؤشراته المرجّحة',en:'Each domain score (0–100) is computed from its weighted KPI attainment'},
+ranking:{ar:'ترتيب المدارس — المؤشر الشامل',en:'School Ranking — Holistic Index'},
+awardVsHol:{ar:'الجائزة مقابل الأداء الشامل',en:'Award vs Holistic Performance'},
+th_school:{ar:'المدرسة',en:'School'},th_status:{ar:'حالة الجائزة',en:'Award Status'},
+th_hol:{ar:'المؤشر الشامل',en:'Holistic Index'},th_self:{ar:'التقييم الذاتي',en:'Self Score'},
+th_final:{ar:'نتيجة الجائزة',en:'Award Score'},th_gap:{ar:'الفجوة',en:'Gap'},
+th_level:{ar:'مستوى التميز',en:'Award Level'},th_docs:{ar:'الوثائق',en:'Docs'},th_action:{ar:'إجراء',en:'Action'},
+st_draft:{ar:'مسودة',en:'Draft'},st_submitted:{ar:'مُقدَّم',en:'Submitted'},st_committee:{ar:'مراجعة اللجنة',en:'Committee Review'},
+st_assessment:{ar:'التقييم الخارجي',en:'External Assessment'},st_completed:{ar:'مكتمل',en:'Completed'},
+lvl_gold:{ar:'🥇 تميز ذهبي',en:'🥇 Gold'},lvl_silver:{ar:'🥈 تميز فضي',en:'🥈 Silver'},
+lvl_bronze:{ar:'🥉 تميز برونزي',en:'🥉 Bronze'},lvl_part:{ar:'شهادة مشاركة',en:'Participation'},lvl_pending:{ar:'—',en:'—'},
+selfScore:{ar:'التقييم الذاتي',en:'Self score'},commScore:{ar:'درجة اللجنة',en:'Committee score'},
+assScore:{ar:'درجة المقيّم',en:'Assessor score'},notes:{ar:'ملاحظات / مبررات',en:'Notes / Justification'},
+evidence:{ar:'الوثائق الداعمة',en:'Supporting Evidence'},upload:{ar:'⬆ رفع وثيقة',en:'⬆ Upload'},
+noDocs:{ar:'لا توجد وثائق بعد',en:'No documents yet'},weight:{ar:'الوزن',en:'Weight'},
+submitFile:{ar:'تقديم الملف للجنة',en:'Submit File to Committee'},saveDraft:{ar:'حفظ كمسودة',en:'Save Draft'},
+submitted_ok:{ar:'تم تقديم الملف بنجاح.',en:'File submitted successfully.'},
+sendAssessor:{ar:'اعتماد وإحالة للمقيّم الخارجي',en:'Approve & Forward to Assessor'},
+finalize:{ar:'اعتماد النتيجة النهائية',en:'Certify Final Result'},
+scHint:{ar:'درجة 0–100 لكل معيار مع الوثائق الداعمة. الترجيح تلقائي حسب وزن المعيار.',en:'0–100 per criterion with supporting evidence. Weighting is automatic.'},
+lockedNote:{ar:'الملف مُقدَّم — الدرجات الذاتية مقفلة.',en:'File submitted — self scores locked.'},
+commHint:{ar:'راجع الدرجات والوثائق ثم أدخل درجة اللجنة.',en:'Review scores & evidence, then enter committee scores.'},
+assHint:{ar:'أدخل الدرجة المعتمدة لكل معيار ثم اعتمد النتيجة.',en:'Enter certified scores, then certify the result.'},
+totalWeighted:{ar:'النتيجة المرجّحة',en:'Weighted Score'},myProgress:{ar:'اكتمال الملف',en:'File Completion'},
+feedback:{ar:'التغذية الراجعة',en:'Feedback'},strengths:{ar:'نقاط القوة',en:'Strengths'},improve:{ar:'فرص التحسين',en:'Improvement Areas'},
+goalsSub:{ar:'المجالات الستة للنهج الشامل، محاور الجائزة، والأهداف الاستراتيجية — إطار واحد متكامل',en:'Six holistic domains, award pillars and strategic goals — one integrated framework'},
+selectSchool:{ar:'اختر مدرسة',en:'Select school'},review:{ar:'مراجعة',en:'Review'},
+deadline:{ar:'الموعد النهائي لتقديم ملفات الجائزة: 30 سبتمبر 2026',en:'Award file deadline: 30 Sep 2026'},
+reset:{ar:'إعادة ضبط البيانات التجريبية',en:'Reset demo data'},docsFor:{ar:'وثائق معيار',en:'Evidence for'},
+gapHint:{ar:'الفجوة = نتيجة الجائزة − التقييم الذاتي',en:'Gap = award score − self score'},
+kpiCount:{ar:'مؤشر',en:'KPIs'},years:{ar:'الأعوام',en:'Years'},
+awardPillars:{ar:'محاور الجائزة (نموذج التميز الحكومي)',en:'Award Pillars (Gov. Excellence Model)'},
+holDomains:{ar:'مجالات النهج الشامل',en:'Holistic Approach Domains'},
+stratGoals:{ar:'الأهداف الاستراتيجية ALS',en:'ALS Strategic Goals'},
+vs:{ar:'مؤشر شامل',en:'Holistic'},awardLbl:{ar:'نتيجة الجائزة',en:'Award'},
+topMovers:{ar:'أفضل تحسن هذا العام',en:'Top Improvers This Year'},
+netDomAvg:{ar:'متوسط المجالات على مستوى الشبكة',en:'Network Domain Averages'},
+};
+
+/* ============ FRAMEWORK ============ */
+const YEARS=['23/24','24/25','25/26','26/27'];
+const DOMAINS=[
+{id:'D1',ic:'📚',w:25,ar:'التميز الأكاديمي',en:'Academic Excellence'},
+{id:'D2',ic:'💙',w:20,ar:'الرفاه والشخصية والقيم',en:'Wellbeing, Character & Values'},
+{id:'D3',ic:'💡',w:15,ar:'الابتكار والتعلم الرقمي',en:'Innovation & Digital Learning'},
+{id:'D4',ic:'👩‍🏫',w:15,ar:'الكوادر والنمو المهني',en:'Staff & Professional Growth'},
+{id:'D5',ic:'🤝',w:15,ar:'الشراكة المجتمعية وأولياء الأمور',en:'Community & Parent Partnership'},
+{id:'D6',ic:'🏛️',w:10,ar:'البيئة والسلامة والتشغيل',en:'Environment, Safety & Operations'},
+];
+const KPIS=[
+{id:'k1', d:'D1',unit:'%',dir:1,tgt:90,ar:'نسبة النجاح في الاختبارات المركزية',en:'Central exam pass rate'},
+{id:'k2', d:'D1',unit:'%',dir:1,tgt:80,ar:'متوسط درجات الطلاب',en:'Average student score'},
+{id:'k3', d:'D1',unit:'%',dir:1,tgt:85,ar:'إتقان القراءة والحساب (الصفوف الأولى)',en:'Early-grade literacy & numeracy proficiency'},
+{id:'k4', d:'D2',unit:'%',dir:1,tgt:95,ar:'نسبة الحضور اليومي للطلاب',en:'Daily student attendance'},
+{id:'k5', d:'D2',unit:'/100',dir:1,tgt:80,ar:'مؤشر رفاه الطلاب (استبيان)',en:'Student wellbeing index (survey)'},
+{id:'k6', d:'D2',unit:'#',dir:0,tgt:5,ar:'الوقائع السلوكية لكل 100 طالب',en:'Behavior incidents per 100 students'},
+{id:'k7', d:'D3',unit:'%',dir:1,tgt:75,ar:'الحصص المدمجة بالتكنولوجيا',en:'Tech-integrated lessons'},
+{id:'k8', d:'D3',unit:'%',dir:1,tgt:60,ar:'مشاركة الطلاب في STEM والابتكار',en:'Students in STEM & innovation programs'},
+{id:'k9', d:'D3',unit:'%',dir:1,tgt:70,ar:'معلمون حاصلون على شهادات رقمية',en:'Teachers with digital certifications'},
+{id:'k10',d:'D4',unit:'%',dir:1,tgt:90,ar:'نسبة الاحتفاظ بالمعلمين',en:'Teacher retention rate'},
+{id:'k11',d:'D4',unit:'س/hr',dir:1,tgt:40,ar:'ساعات التطوير المهني لكل معلم',en:'PD hours per teacher'},
+{id:'k12',d:'D4',unit:'%',dir:1,tgt:85,ar:'رضا المعلمين والكوادر',en:'Teacher & staff satisfaction'},
+{id:'k13',d:'D5',unit:'%',dir:1,tgt:85,ar:'رضا أولياء الأمور',en:'Parent satisfaction'},
+{id:'k14',d:'D5',unit:'%',dir:1,tgt:70,ar:'حضور فعاليات أولياء الأمور',en:'Parent event participation'},
+{id:'k15',d:'D5',unit:'#',dir:1,tgt:8,ar:'شراكات مجتمعية فاعلة',en:'Active community partnerships'},
+{id:'k16',d:'D6',unit:'%',dir:1,tgt:95,ar:'درجة تدقيق السلامة والأمان',en:'Safety & security audit score'},
+{id:'k17',d:'D6',unit:'%',dir:1,tgt:90,ar:'جاهزية المرافق والموارد',en:'Facility & resource readiness'},
+{id:'k18',d:'D6',unit:'%',dir:1,tgt:98,ar:'استقرار البنية الرقمية (Uptime)',en:'Digital infrastructure uptime'},
+];
+const PILLARS=[
+{id:'p1',ar:'تحقيق الرؤية والاستراتيجية',en:'Vision & Strategy Achievement',w:50},
+{id:'p2',ar:'الابتكار واستشراف المستقبل',en:'Innovation & Future Foresight',w:25},
+{id:'p3',ar:'الممكنات',en:'Enablers',w:25},
+];
+const GOALS=[
+{id:'G1',ar:'التميز الأكاديمي ونواتج التعلم',en:'Academic Excellence & Learning Outcomes'},
+{id:'G2',ar:'خريج مبتكر ومواطن رقمي',en:'Innovative Graduate & Digital Citizen'},
+{id:'G3',ar:'بيئة تعلم آمنة وجاذبة وداعمة للرفاه',en:'Safe, Engaging & Wellbeing-centred Environment'},
+{id:'G4',ar:'تمكين الكوادر وتطويرها',en:'Empowered & Developed Staff'},
+{id:'G5',ar:'حوكمة رشيدة وشراكة مجتمعية',en:'Governance & Community Partnership'},
+];
+const CRITERIA=[
+{id:'c1',p:'p1',w:10,g:'G5',ar:'القيادة المدرسية والتخطيط الاستراتيجي',en:'School Leadership & Strategic Planning'},
+{id:'c2',p:'p1',w:20,g:'G1',ar:'التعليم والتعلم ونواتج التعلم',en:'Teaching, Learning & Outcomes'},
+{id:'c3',p:'p1',w:10,g:'G3',ar:'خدمات الطلاب وأولياء الأمور',en:'Student & Parent Services'},
+{id:'c4',p:'p1',w:10,g:'G1',ar:'نتائج الأداء الرئيسية KPIs',en:'Key Performance Results (KPIs)'},
+{id:'c5',p:'p2',w:10,g:'G2',ar:'ثقافة الابتكار داخل المدرسة',en:'Innovation Culture'},
+{id:'c6',p:'p2',w:15,g:'G2',ar:'الممارسات المبتكرة والتحول الرقمي',en:'Innovative Practices & Digital Transformation'},
+{id:'c7',p:'p3',w:10,g:'G4',ar:'رأس المال البشري (المعلمون والكوادر)',en:'Human Capital (Teachers & Staff)'},
+{id:'c8',p:'p3',w:8, g:'G3',ar:'التكنولوجيا والموارد والبيئة المدرسية',en:'Technology, Resources & Environment'},
+{id:'c9',p:'p3',w:7, g:'G5',ar:'الحوكمة والجودة والامتثال',en:'Governance, Quality & Compliance'},
+];
+const STATUSES=['draft','submitted','committee','assessment','completed'];
+
+/* ============ SEED ============ */
+function seedData(){
+  const mkKpi=(base,i,ki)=>{
+    const k=KPIS[ki];const jitter=((i*7+ki*13)%11)-5;
+    let cur;
+    if(k.dir===1){
+      const scale=k.tgt>20?1:k.tgt/100;
+      cur=Math.max(1,Math.round((k.tgt*(base/100))+jitter*scale*2));
+      if(k.unit==='%'||k.unit==='/100')cur=Math.min(100,cur);
+    }else{
+      cur=Math.max(1,Math.round(k.tgt*(160-base)/60));
+    }
+    const hist=[0.86,0.92,0.97].map(f=>Math.max(1,Math.round(cur*(k.dir===1?f:(2-f)))));
+    return {target:k.tgt,vals:[...hist,cur]};
+  };
+  const mk=(ar,en,status,base,docsN,i)=>{
+    const scores={},docs={},kpi={};
+    CRITERIA.forEach((c,ci)=>{
+      const self=Math.min(100,Math.max(40,Math.round(base+((ci*13)%17)-8)));
+      const drift=((ci*7)%9)-4;
+      scores[c.id]={
+        self:status==='draft'&&ci>5?null:self,
+        committee:['committee','assessment','completed'].includes(status)?Math.min(100,Math.max(35,self+drift)):null,
+        assessor:(status==='assessment'&&ci<5)||status==='completed'?Math.min(100,Math.max(35,self+drift-2)):null,
+        note:''};
+      docs[c.id]=[];
+      for(let d=0;d<Math.max(0,docsN-(ci%3));d++)
+        docs[c.id].push({name:'evidence_'+c.id+'_'+(d+1)+'.pdf',date:'2026-07-'+String(10+d).padStart(2,'0')});
+    });
+    KPIS.forEach((k,ki)=>{kpi[k.id]=mkKpi(base,i,ki)});
+    return {ar,en,status,scores,docs,kpi,customKpis:[]};
+  };
+  return {
+    s1:mk('مدرسة ALS - مدينة نصر','ALS Nasr City','completed',92,3,1),
+    s2:mk('مدرسة ALS - الشيخ زايد','ALS Sheikh Zayed','completed',86,3,2),
+    s3:mk('مدرسة ALS - التجمع الخامس','ALS New Cairo','assessment',81,2,3),
+    s4:mk('مدرسة ALS - أكتوبر','ALS October','committee',77,2,4),
+    s5:mk('مدرسة ALS - الإسكندرية','ALS Alexandria','committee',73,2,5),
+    s6:mk('مدرسة ALS - المنصورة','ALS Mansoura','submitted',69,1,6),
+    s7:mk('مدرسة ALS - أسيوط','ALS Assiut','draft',63,1,7),
+    s8:mk('مدرسة ALS - طنطا','ALS Tanta','draft',58,0,8),
+  };
+}
+
+/* ============ STATE ============ */
+let state={lang:'ar',role:null,view:'overview',school:'s1',schools:null,trendKpi:'k1'};
+try{
+  const saved=JSON.parse(localStorage.getItem('als_hol')||'null');
+  if(saved&&saved.schools){state=Object.assign(state,saved);state.role=null;}
+}catch(e){}
+if(!state.schools)state.schools=seedData();
+function persist(){try{localStorage.setItem('als_hol',JSON.stringify({lang:state.lang,schools:state.schools,school:state.school,trendKpi:state.trendKpi}))}catch(e){}}
+const t=k=>T[k]?T[k][state.lang]:k;
+const nm=o=>o[state.lang];
+let charts=[];
+
+/* ============ CALC: KPIs ============ */
+function allKpisOf(sch){return KPIS.concat(sch.customKpis||[])}
+function kpiEntry(sch,k){return sch.kpi[k.id]}
+function attainment(k,entry){
+  const cur=entry.vals[3],tgt=entry.target;
+  if(cur==null||tgt==null||tgt===0)return null;
+  let a=k.dir===1?cur/tgt*100:(cur===0?120:tgt/cur*100);
+  return Math.round(Math.min(120,a));
+}
+function ragOf(a){return a==null?null:a>=100?'g':a>=85?'a':'r'}
+function trendOf(k,entry){
+  const v=entry.vals;if(v[2]==null||v[3]==null)return 0;
+  const diff=k.dir===1?v[3]-v[2]:v[2]-v[3];
+  return diff>0?1:diff<0?-1:0;
+}
+function domainScore(sch,did){
+  let tot=0,n=0;
+  allKpisOf(sch).filter(k=>k.d===did).forEach(k=>{
+    const e=kpiEntry(sch,k);if(!e)return;
+    const a=attainment(k,e);if(a!=null){tot+=Math.min(100,a);n++;}
+  });
+  return n?Math.round(tot/n):null;
+}
+function holisticIndex(sch){
+  let tot=0,wsum=0;
+  DOMAINS.forEach(d=>{const s=domainScore(sch,d.id);if(s!=null){tot+=s*d.w;wsum+=d.w;}});
+  return wsum?Math.round(tot/wsum):null;
+}
+function domainScoreYear(sch,did,yi){
+  let tot=0,n=0;
+  allKpisOf(sch).filter(k=>k.d===did).forEach(k=>{
+    const e=kpiEntry(sch,k);if(!e||e.vals[yi]==null)return;
+    let a=k.dir===1?e.vals[yi]/e.target*100:(e.vals[yi]===0?120:e.target/e.vals[yi]*100);
+    tot+=Math.min(100,a);n++;
+  });
+  return n?Math.round(tot/n):null;
+}
+function holisticYear(sch,yi){
+  let tot=0,wsum=0;
+  DOMAINS.forEach(d=>{const s=domainScoreYear(sch,d.id,yi);if(s!=null){tot+=s*d.w;wsum+=d.w;}});
+  return wsum?Math.round(tot/wsum):null;
+}
+function atRisk(sch){
+  return allKpisOf(sch).map(k=>({k,e:kpiEntry(sch,k)})).filter(x=>x.e)
+    .map(x=>({...x,a:attainment(x.k,x.e)})).filter(x=>x.a!=null&&x.a<100)
+    .sort((x,y)=>x.a-y.a);
+}
+function onTrackCount(sch){return allKpisOf(sch).filter(k=>{const e=kpiEntry(sch,k);return e&&ragOf(attainment(k,e))==='g'}).length}
+
+/* ============ CALC: Award ============ */
+function weighted(sch,f){let tot=0,w=0;CRITERIA.forEach(c=>{const v=sch.scores[c.id][f];if(v!=null){tot+=v*c.w;w+=c.w}});return w?Math.round(tot/w*10)/10:null}
+function pillarScore(sch,pid,f){let tot=0,w=0;CRITERIA.filter(c=>c.p===pid).forEach(c=>{const v=sch.scores[c.id][f];if(v!=null){tot+=v*c.w;w+=c.w}});return w?Math.round(tot/w):null}
+function levelOf(s){if(s==null)return t('lvl_pending');if(s>=80)return t('lvl_gold');if(s>=70)return t('lvl_silver');if(s>=60)return t('lvl_bronze');return t('lvl_part')}
+function docCount(sch){return CRITERIA.reduce((a,c)=>a+sch.docs[c.id].length,0)}
+function completion(sch){let f=0;CRITERIA.forEach(c=>{if(sch.scores[c.id].self!=null)f++;if(sch.docs[c.id].length)f++});return Math.round(f/(CRITERIA.length*2)*100)}
+const stKey=s=>({draft:'st_draft',submitted:'st_submitted',committee:'st_committee',assessment:'st_assessment',completed:'st_completed'})[s];
+const stCls=s=>({draft:'b-draft',submitted:'b-submitted',committee:'b-committee',assessment:'b-assessment',completed:'b-completed'})[s];
+const ragColor={g:'#189a63',a:'#d98d06',r:'#cf3f2c'};
+function heatColor(v){
+  if(v==null)return '#eef1f6';
+  if(v>=95)return '#1a7f52';if(v>=88)return '#3fa06f';if(v>=80)return '#8cc7a4';
+  if(v>=70)return '#f0d489';if(v>=60)return '#e8a95e';return '#dd6b52';
+}
+
+/* ============ SHELL ============ */
+function applyDir(){document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr'}
+function toggleLang(){state.lang=state.lang==='ar'?'en':'ar';applyDir();persist();state.role?render():renderLogin()}
+function renderLogin(){
+  applyDir();
+  document.getElementById('lg-title').textContent=t('appTitle');
+  document.getElementById('lg-sub').textContent=t('loginSub');
+  ['admin','leader','committee','assessor'].forEach(r=>{
+    document.getElementById('r-'+r).textContent=t(r);
+    document.getElementById('rs-'+r).textContent=t(r+'S');
+  });
+}
+function enter(role){
+  state.role=role;
+  state.view=role==='admin'?'network':role==='leader'?'overview':'schools';
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='block';
+  render();
+}
+function logout(){state.role=null;document.getElementById('app').style.display='none';document.getElementById('login').style.display='flex';renderLogin()}
+
+function navItems(){
+  if(state.role==='admin')return[
+    ['sec',t('secPerf')],['network','🌐',t('nNetwork')],['heat','🔥',t('nHeat')],
+    ['sec',t('secAward')],['schools','🏫',t('nSchools')],['track','🧭',t('nTrack')],['goals','🎯',t('nGoals')]];
+  if(state.role==='leader')return[
+    ['sec',t('secPerf')],['overview','📊',t('nOverview')],['kpis','⌨️',t('nKpis')],['trends','📈',t('nTrends')],
+    ['sec',t('secAward')],['score','📝',t('nScore')],['docs','📁',t('nDocs')],['track','🧭',t('nTrack')],['goals','🎯',t('nGoals')]];
+  return[
+    ['sec',t('secAward')],['schools','🏫',t('nSchools')],['score','📝',t('nScore')],['docs','📁',t('nDocs')],
+    ['sec',t('secPerf')],['overview','📊',t('nOverview')],['goals','🎯',t('nGoals')]];
+}
+function render(){
+  applyDir();
+  charts.forEach(c=>c.destroy());charts=[];
+  document.getElementById('h-title').textContent=t('appTitle');
+  document.getElementById('h-sub').textContent=t('appSub');
+  document.getElementById('h-cycle').textContent=t('cycle');
+  document.getElementById('h-role').textContent=t(state.role);
+  document.getElementById('h-lang').textContent=t('lang');
+  document.getElementById('h-out').textContent=t('logout');
+  const sel=document.getElementById('schoolSel');
+  if(state.role==='admin'){sel.style.display='none'}
+  else{sel.style.display='inline-block';
+    sel.innerHTML=Object.entries(state.schools).map(([id,s])=>`<option value="${id}" ${id===state.school?'selected':''}>${nm(s)}</option>`).join('')}
+  document.getElementById('nav').innerHTML=navItems().map(it=>
+    it[0]==='sec'?`<div class="sec">${it[1]}</div>`:
+    `<button class="${state.view===it[0]?'on':''}" onclick="state.view='${it[0]}';render()">${it[1]}<span>${it[2]}</span></button>`).join('');
+  const V={overview:vOverview,kpis:vKpis,trends:vTrends,score:vScore,docs:vDocs,track:vTrack,network:vNetwork,heat:vHeat,schools:vSchools,goals:vGoals};
+  (V[state.view]||vOverview)();
+  persist();
+}
+
+/* ============ VIEW: Leader Overview ============ */
+function heroHTML(sch){
+  const idx=holisticIndex(sch);
+  const pills=DOMAINS.map(d=>{
+    const s=domainScore(sch,d.id);const col=s==null?'#888':s>=85?'#69d49c':s>=70?'#f0cf6e':'#f09479';
+    return `<div class="dom-pill"><div class="dn">${d.ic} ${nm(d)}</div><div class="dv">${s??'—'}</div>
+    <div class="bar"><i style="width:${s??0}%;background:${col}"></i></div></div>`}).join('');
+  return `<div class="hero">
+    <div class="gauge-wrap"><canvas id="chGauge"></canvas>
+      <div class="gauge-c"><b>${idx??'—'}</b><span>${t('outOf')}</span></div></div>
+    <div class="ht"><h2>${t('holIndex')} — ${nm(sch)}</h2><p>${t('appSub')}</p>
+      <div class="dom-strip">${pills}</div></div>
+  </div>`;
+}
+function drawGauge(sch){
+  const c=document.getElementById('chGauge');if(!c)return;
+  const idx=holisticIndex(sch)??0;
+  charts.push(new Chart(c,{type:'doughnut',data:{datasets:[{data:[idx,100-idx],
+    backgroundColor:['#c9a227','rgba(255,255,255,.12)'],borderWidth:0,cutout:'75%'}]},
+    options:{plugins:{legend:{display:false},tooltip:{enabled:false}},rotation:-110,circumference:220}}));
+}
+function vOverview(){
+  const sch=state.schools[state.school];
+  const risks=atRisk(sch);
+  const fin=weighted(sch,'assessor');
+  const html=`<h2 class="pg">${t('nOverview')}</h2><p class="pgsub">${t('deadline')}</p>
+  ${heroHTML(sch)}
+  <div class="kpis">
+    <div class="kpi"><div class="v">${onTrackCount(sch)}/${allKpisOf(sch).length}</div><div class="l">${t('kOnTrack')}</div></div>
+    <div class="kpi"><div class="v" style="color:${risks.filter(r=>r.a<85).length?'var(--red)':'var(--navy)'}">${risks.filter(r=>r.a<85).length}</div><div class="l">${t('kAtRisk')}</div></div>
+    <div class="kpi"><div class="v">${completion(sch)}%</div><div class="l">${t('myProgress')}</div></div>
+    <div class="kpi"><div class="v">${docCount(sch)}</div><div class="l">${t('kDocs')}</div></div>
+    <div class="kpi"><div class="v">${fin??'—'}</div><div class="l">${t('th_final')}</div></div>
+    <div class="kpi"><div class="v" style="font-size:18px">${levelOf(fin)}</div><div class="l">${t('th_level')}</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>${t('domPerf')}</h3><canvas id="chDomRadar" class="big"></canvas></div>
+    <div class="card"><h3>${t('alerts')}</h3>${alertsHTML(risks)}</div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>${t('domTrend')}</h3><canvas id="chDomTrend" class="big"></canvas></div>
+    <div class="card"><h3>${t('awardVsHol')}</h3><canvas id="chAvH" class="big"></canvas></div>
+  </div>`;
+  document.getElementById('main').innerHTML=html;
+  drawGauge(sch);
+  drawDomRadar(sch);drawDomTrend(sch);drawAwardVsHol(sch);
+}
+function alertsHTML(risks){
+  if(!risks.length)return `<p class="small-mut">${t('noAlerts')}</p>`;
+  return risks.slice(0,7).map(r=>{
+    const cls=r.a<85?'al-r':'al-a';
+    return `<div class="alert-item ${cls}"><span class="rag rag-${ragOf(r.a)}"></span>
+    <span style="flex:1">${nm(r.k)}</span>
+    <b>${r.e.vals[3]}${r.k.unit==='%'?'%':''}</b><span class="small-mut">/ ${r.e.target}</span>
+    <span class="rag-chip rc-${ragOf(r.a)}">${r.a}%</span></div>`}).join('');
+}
+
+/* ============ VIEW: KPI Entry ============ */
+function sparkline(id){return `<canvas class="spark" id="sp_${id}"></canvas>`}
+function vKpis(){
+  const sch=state.schools[state.school];
+  const canEdit=state.role==='leader'||state.role==='admin';
+  let html=`<h2 class="pg">${t('nKpis')} — ${nm(sch)}</h2><p class="pgsub">${t('kpiHint')}</p>`;
+  DOMAINS.forEach(d=>{
+    const ks=allKpisOf(sch).filter(k=>k.d===d.id);
+    const ds=domainScore(sch,d.id);
+    html+=`<div class="dom-head"><span class="ic">${d.ic}</span><b>${nm(d)}</b>
+      <span class="rag-chip rc-${ds==null?'a':ds>=85?'g':ds>=70?'a':'r'}">${ds??'—'}/100</span>
+      <span class="w">${t('weight')} ${d.w}%</span></div>
+    <div class="dom-body">
+      <div class="kpi-row headr"><span>${t('th_kpi')}</span><span>${t('th_unit')}</span>
+        <span>${YEARS[0]}</span><span>${YEARS[1]}</span><span>${YEARS[2]}</span>
+        <span>${t('th_actual')} ${YEARS[3]}</span><span>${t('th_target')}</span><span>${t('th_att')}</span><span>${t('th_rag')}</span></div>`;
+    ks.forEach(k=>{
+      const e=kpiEntry(sch,k);if(!e)return;
+      const a=attainment(k,e),rag=ragOf(a),tr=trendOf(k,e);
+      const trIc=tr>0?'<span class="trend-up">▲</span>':tr<0?'<span class="trend-dn">▼</span>':'<span class="trend-fl">◆</span>';
+      html+=`<div class="kpi-row">
+        <span class="knm">${nm(k)}${k.dir===0?`<small>(${t('lowerBetter')})</small>`:''}${k.custom?`<small>★ ${t('custom')}</small>`:''}</span>
+        <span class="hist">${k.unit}</span>
+        <span class="hist">${e.vals[0]??'—'}</span><span class="hist">${e.vals[1]??'—'}</span><span class="hist">${e.vals[2]??'—'}</span>
+        <input type="number" step="any" value="${e.vals[3]??''}" ${canEdit?'':'disabled'} onchange="setKpiVal('${k.id}',3,this.value)">
+        <input type="number" step="any" value="${e.target??''}" ${canEdit?'':'disabled'} onchange="setKpiTgt('${k.id}',this.value)">
+        <span class="att" style="color:${rag?ragColor[rag]:'#888'}">${a??'—'}%</span>
+        <span style="text-align:center">${trIc} <span class="rag rag-${rag||'a'}" style="display:inline-block;vertical-align:middle"></span>
+          ${k.custom&&canEdit?`<button class="btn-x" onclick="delCustom('${k.id}')">✕</button>`:''}</span>
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+  if(canEdit){
+    html+=`<div class="addk"><b style="color:var(--navy)">${t('addKpi')}</b>
+    <div class="row" style="margin-top:10px">
+      <div class="fld"><label>${t('akName')}</label><input id="ak_ar" style="width:190px"></div>
+      <div class="fld"><label>${t('akNameEn')}</label><input id="ak_en" style="width:190px"></div>
+      <div class="fld"><label>${t('akDom')}</label><select id="ak_d">${DOMAINS.map(d=>`<option value="${d.id}">${nm(d)}</option>`).join('')}</select></div>
+      <div class="fld"><label>${t('akUnit')}</label><select id="ak_u"><option>%</option><option>#</option><option>/100</option></select></div>
+      <div class="fld"><label>${t('akDir')}</label><select id="ak_dir"><option value="1">${t('dirUp')}</option><option value="0">${t('dirDn')}</option></select></div>
+      <div class="fld"><label>${t('th_target')}</label><input id="ak_t" type="number" style="width:85px"></div>
+      <div class="fld"><label>${t('th_actual')}</label><input id="ak_v" type="number" style="width:85px"></div>
+      <button class="btn btn-s" onclick="addCustom()">${t('akAdd')}</button>
+    </div></div>
+    <div class="actions"><button class="btn btn-p" onclick="persist();alert(t('savedOk'))">${t('saveKpis')}</button></div>`;
+  }
+  document.getElementById('main').innerHTML=html;
+}
+function setKpiVal(kid,yi,val){
+  const sch=state.schools[state.school];
+  sch.kpi[kid].vals[yi]=val===''?null:Number(val);persist();
+}
+function setKpiTgt(kid,val){
+  const sch=state.schools[state.school];
+  sch.kpi[kid].target=val===''?null:Number(val);persist();
+}
+let customSeq=1;
+function addCustom(){
+  const g=id=>document.getElementById(id).value;
+  if(!g('ak_ar')&&!g('ak_en'))return;
+  const sch=state.schools[state.school];
+  const id='ck'+Date.now()+'_'+(customSeq++);
+  const k={id,d:g('ak_d'),unit:g('ak_u'),dir:Number(g('ak_dir')),tgt:Number(g('ak_t'))||100,
+    ar:g('ak_ar')||g('ak_en'),en:g('ak_en')||g('ak_ar'),custom:true};
+  sch.customKpis.push(k);
+  sch.kpi[id]={target:k.tgt,vals:[null,null,null,g('ak_v')===''?null:Number(g('ak_v'))]};
+  persist();render();
+}
+function delCustom(kid){
+  const sch=state.schools[state.school];
+  sch.customKpis=sch.customKpis.filter(k=>k.id!==kid);
+  delete sch.kpi[kid];persist();render();
+}
+
+/* ============ VIEW: Trends ============ */
+function vTrends(){
+  const sch=state.schools[state.school];
+  const all=allKpisOf(sch);
+  if(!all.find(k=>k.id===state.trendKpi))state.trendKpi=all[0].id;
+  const html=`<h2 class="pg">${t('nTrends')} — ${nm(sch)}</h2><p class="pgsub">${t('trendTitle')}</p>
+  <div class="card"><h3>${t('domTrend')}</h3><canvas id="chDomTrend" class="big"></canvas></div>
+  <div class="card"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+    <h3 style="margin:0">${t('trendTitle')}</h3>
+    <select onchange="state.trendKpi=this.value;render()" style="padding:7px 10px;border:1px solid var(--line);border-radius:8px">
+      ${all.map(k=>`<option value="${k.id}" ${k.id===state.trendKpi?'selected':''}>${nm(k)}</option>`).join('')}
+    </select></div>
+    <canvas id="chKpiTrend" class="big"></canvas></div>
+  <div class="card"><h3>${t('domPerf')}</h3><canvas id="chDomBars" class="big"></canvas></div>`;
+  document.getElementById('main').innerHTML=html;
+  drawDomTrend(sch);drawKpiTrend(sch);drawDomBars(sch);
+}
+
+/* ============ VIEW: Award Scorecard ============ */
+function stepperHTML(sch){
+  const idx=STATUSES.indexOf(sch.status);
+  return `<div class="stepper">`+STATUSES.map((s,i)=>`<div class="step ${i<idx?'done':i===idx?'cur':''}">${t(stKey(s))}</div>`).join('')+`</div>`;
+}
+function docBlockHTML(sch,c,canUpload){
+  const docs=sch.docs[c.id];
+  return `<div class="docs"><div class="dhead"><span>📁 ${t('evidence')} (${docs.length})</span>
+    ${canUpload?`<label class="upl-btn">${t('upload')}<input type="file" multiple hidden onchange="uploadDocs('${c.id}',this)"></label>`:''}</div>
+    ${docs.length?docs.map((d,i)=>`<div class="doc-item">📄 ${d.name} <span class="small-mut">(${d.date})</span>
+      ${canUpload?`<button class="btn-x" onclick="delDoc('${c.id}',${i})">✕</button>`:''}</div>`).join(''):`<span class="small-mut">${t('noDocs')}</span>`}
+  </div>`;
+}
+function vScore(){
+  const sch=state.schools[state.school];
+  const role=state.role;
+  const eS=role==='leader'&&sch.status==='draft';
+  const eC=role==='committee'&&['submitted','committee'].includes(sch.status);
+  const eA=role==='assessor'&&sch.status==='assessment';
+  const hint=role==='leader'?t('scHint'):role==='committee'?t('commHint'):role==='assessor'?t('assHint'):t('scHint');
+  let html=`<h2 class="pg">${t('nScore')} — ${nm(sch)}</h2><p class="pgsub">${hint}</p>${stepperHTML(sch)}`;
+  if(role==='leader'&&!eS)html+=`<div class="note">🔒 ${t('lockedNote')}</div>`;
+  PILLARS.forEach(p=>{
+    html+=`<div class="pillar-h"><b>${nm(p)}</b><span class="w">${t('weight')} ${p.w}%</span></div>`;
+    CRITERIA.filter(c=>c.p===p.id).forEach(c=>{
+      const s=sch.scores[c.id];const goal=GOALS.find(g=>g.id===c.g);
+      html+=`<div class="crit">
+        <div class="row1"><span class="nm">${nm(c)}</span><span class="goal-chip">🎯 ${nm(goal)}</span><span class="wchip">${t('weight')} ${c.w}%</span></div>
+        <div class="inputs">
+          <div class="fld"><label>${t('selfScore')}</label><input type="number" min="0" max="100" value="${s.self??''}" ${eS?'':'disabled'} onchange="setScore('${c.id}','self',this.value)"></div>
+          <div class="fld"><label>${t('commScore')}</label><input type="number" min="0" max="100" value="${s.committee??''}" ${eC?'':'disabled'} onchange="setScore('${c.id}','committee',this.value)"></div>
+          <div class="fld"><label>${t('assScore')}</label><input type="number" min="0" max="100" value="${s.assessor??''}" ${eA?'':'disabled'} onchange="setScore('${c.id}','assessor',this.value)"></div>
+          <div class="fld" style="flex:1;min-width:220px"><label>${t('notes')}</label><textarea ${role==='leader'&&!eS?'disabled':''} onchange="setNote('${c.id}',this.value)">${s.note||''}</textarea></div>
+        </div>
+        ${docBlockHTML(sch,c,role==='leader'&&['draft','submitted'].includes(sch.status))}
+      </div>`;
+    });
+  });
+  const self=weighted(sch,'self'),comm=weighted(sch,'committee'),ass=weighted(sch,'assessor');
+  html+=`<div class="card" style="margin-top:20px"><h3>${t('totalWeighted')}</h3>
+    <div class="kpis" style="margin:0">
+      <div class="kpi"><div class="v">${self??'—'}</div><div class="l">${t('selfScore')}</div></div>
+      <div class="kpi"><div class="v">${comm??'—'}</div><div class="l">${t('commScore')}</div></div>
+      <div class="kpi"><div class="v">${ass??'—'}</div><div class="l">${t('assScore')}</div></div>
+      <div class="kpi"><div class="v" style="font-size:18px">${levelOf(ass)}</div><div class="l">${t('th_level')}</div></div>
+    </div></div><div class="actions">`;
+  if(role==='leader'&&sch.status==='draft')
+    html+=`<button class="btn btn-s" onclick="render()">${t('saveDraft')}</button>
+    <button class="btn btn-p" ${completion(sch)<60?'disabled':''} onclick="advance()">${t('submitFile')}</button>`;
+  if(eC)html+=`<button class="btn btn-p" onclick="setStatus('assessment')">${t('sendAssessor')}</button>`;
+  if(eA)html+=`<button class="btn btn-p" onclick="setStatus('completed')">${t('finalize')}</button>`;
+  html+=`</div>`;
+  document.getElementById('main').innerHTML=html;
+}
+function setScore(cid,f,val){const v=val===''?null:Math.min(100,Math.max(0,Number(val)));state.schools[state.school].scores[cid][f]=v;persist()}
+function setNote(cid,val){state.schools[state.school].scores[cid].note=val;persist()}
+function uploadDocs(cid,input){
+  const sch=state.schools[state.school];const today=new Date().toISOString().slice(0,10);
+  Array.from(input.files).forEach(f=>sch.docs[cid].push({name:f.name,date:today}));
+  persist();render();
+}
+function delDoc(cid,i){state.schools[state.school].docs[cid].splice(i,1);persist();render()}
+function advance(){setStatus('committee')}
+function setStatus(st){state.schools[state.school].status=st;persist();alert(t('submitted_ok'));render()}
+
+function vDocs(){
+  const sch=state.schools[state.school];
+  const canUpload=state.role==='leader'&&['draft','submitted'].includes(sch.status);
+  let html=`<h2 class="pg">${t('nDocs')} — ${nm(sch)}</h2><p class="pgsub">${t('kDocs')}: ${docCount(sch)}</p>`;
+  CRITERIA.forEach(c=>{html+=`<div class="card"><h3>${t('docsFor')}: ${nm(c)}</h3>${docBlockHTML(sch,c,canUpload)}</div>`});
+  document.getElementById('main').innerHTML=html;
+}
+function feedbackHTML(sch){
+  const field=sch.status==='completed'?'assessor':'self';
+  const scored=CRITERIA.filter(c=>sch.scores[c.id][field]!=null).map(c=>({c,v:sch.scores[c.id][field]})).sort((a,b)=>b.v-a.v);
+  if(!scored.length)return `<p class="small-mut">—</p>`;
+  const li=x=>`<div class="doc-item">• ${nm(x.c)} — <b>${x.v}</b></div>`;
+  return `<p class="small-mut"><b style="color:var(--green)">▲ ${t('strengths')}</b></p>${scored.slice(0,3).map(li).join('')}
+  <p class="small-mut" style="margin-top:9px"><b style="color:var(--red)">▼ ${t('improve')}</b></p>${scored.slice(-3).reverse().map(li).join('')}`;
+}
+function vTrack(){
+  const sch=state.schools[state.school];
+  const html=`<h2 class="pg">${t('nTrack')} — ${nm(sch)}</h2><p class="pgsub">${t('deadline')}</p>
+  ${stepperHTML(sch)}
+  <div class="grid2">
+    <div class="card"><h3>${t('awardPillars')}</h3><canvas id="chPRadar" class="big"></canvas></div>
+    <div class="card"><h3>${t('feedback')}</h3>${feedbackHTML(sch)}</div>
+  </div>
+  ${state.role==='admin'?schoolsTableHTML(false):''}`;
+  document.getElementById('main').innerHTML=html;
+  drawPillarRadar(sch);
+}
+
+/* ============ VIEW: Admin Network ============ */
+function vNetwork(){
+  const ss=Object.values(state.schools);
+  const idxs=ss.map(s=>holisticIndex(s)).filter(v=>v!=null);
+  const avgIdx=idxs.length?Math.round(idxs.reduce((a,b)=>a+b,0)/idxs.length):'—';
+  const finals=ss.map(s=>weighted(s,'assessor')).filter(v=>v!=null);
+  const avgAw=finals.length?Math.round(finals.reduce((a,b)=>a+b,0)/finals.length):'—';
+  const riskTotal=ss.reduce((a,s)=>a+atRisk(s).filter(r=>r.a<85).length,0);
+  const html=`<h2 class="pg">${t('nNetwork')}</h2><p class="pgsub">${t('deadline')}</p>
+  <div class="kpis">
+    <div class="kpi"><div class="v">${ss.length}</div><div class="l">${t('kSchools')}</div></div>
+    <div class="kpi"><div class="v">${avgIdx}</div><div class="l">${t('kAvgIdx')}</div></div>
+    <div class="kpi"><div class="v">${avgAw}</div><div class="l">${t('kAward')}</div></div>
+    <div class="kpi"><div class="v" style="color:${riskTotal?'var(--red)':'var(--navy)'}">${riskTotal}</div><div class="l">${t('kAtRisk')}</div></div>
+    <div class="kpi"><div class="v">${ss.reduce((a,s)=>a+docCount(s),0)}</div><div class="l">${t('kDocs')}</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>${t('ranking')}</h3><canvas id="chRank" class="big"></canvas></div>
+    <div class="card"><h3>${t('netDomAvg')}</h3><canvas id="chNetRadar" class="big"></canvas></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>${t('awardVsHol')}</h3><canvas id="chScatter" class="big"></canvas></div>
+    <div class="card"><h3>${t('topMovers')}</h3>${topMoversHTML()}</div>
+  </div>
+  ${schoolsTableHTML(true)}
+  <button class="btn btn-o" onclick="if(confirm('?')){localStorage.removeItem('als_hol');state.schools=seedData();render()}">${t('reset')}</button>`;
+  document.getElementById('main').innerHTML=html;
+  drawRank();drawNetRadar();drawScatter();
+}
+function topMoversHTML(){
+  const movers=Object.values(state.schools).map(s=>{
+    const prev=holisticYear(s,2),cur=holisticIndex(s);
+    return {s,d:(prev!=null&&cur!=null)?cur-prev:null};
+  }).filter(m=>m.d!=null).sort((a,b)=>b.d-a.d).slice(0,5);
+  return movers.map(m=>`<div class="alert-item" style="background:#f5f8fb">
+    <span style="flex:1;font-weight:600;color:var(--navy)">${nm(m.s)}</span>
+    <span class="${m.d>=0?'trend-up':'trend-dn'}">${m.d>=0?'▲ +':'▼ '}${m.d}</span></div>`).join('');
+}
+function vHeat(){
+  const html=`<h2 class="pg">${t('nHeat')}</h2><p class="pgsub">${t('heatSub')}</p>
+  <div class="card"><h3>${t('heatTitle')}</h3><div style="overflow-x:auto">
+  <table class="hm"><thead><tr><th style="text-align:start">${t('th_school')}</th>
+  ${DOMAINS.map(d=>`<th>${d.ic}<br>${nm(d)}</th>`).join('')}<th>${t('holIndex')}</th></tr></thead><tbody>
+  ${Object.values(state.schools).map(s=>{
+    const idx=holisticIndex(s);
+    return `<tr><td class="name">${nm(s)}</td>
+    ${DOMAINS.map(d=>{const v=domainScore(s,d.id);
+      return `<td style="background:${heatColor(v)};color:${v!=null&&v<80&&v>=60?'#5a4a1c':'#fff'}">${v??'—'}</td>`}).join('')}
+    <td style="background:${heatColor(idx)};color:#fff">${idx??'—'}</td></tr>`}).join('')}
+  </tbody></table></div></div>`;
+  document.getElementById('main').innerHTML=html;
+}
+function schoolsTableHTML(withAction){
+  const rows=Object.entries(state.schools).map(([id,s])=>{
+    const self=weighted(s,'self'),fin=weighted(s,'assessor'),hol=holisticIndex(s);
+    const gap=(self!=null&&fin!=null)?Math.round((fin-self)*10)/10:null;
+    return `<tr><td><b>${nm(s)}</b></td>
+    <td><span class="badge ${stCls(s.status)}">${t(stKey(s.status))}</span></td>
+    <td><span class="rag-chip rc-${hol==null?'a':hol>=85?'g':hol>=70?'a':'r'}">${hol??'—'}</span></td>
+    <td>${self??'—'}</td><td class="score-big">${fin??'—'}</td>
+    <td>${gap==null?'—':`<span class="gap-chip ${gap>=0?'gap-pos':'gap-neg'}">${gap>0?'+':''}${gap}</span>`}</td>
+    <td class="medal">${levelOf(fin)}</td><td>${docCount(s)}</td>
+    ${withAction?`<td><button class="btn btn-o" style="padding:5px 12px;font-size:12px" onclick="state.school='${id}';state.view=state.role==='admin'?'track':'score';render()">${t('review')}</button></td>`:''}
+    </tr>`}).join('');
+  return `<div class="card"><h3>${t('nSchools')}</h3><p class="small-mut" style="margin-bottom:8px">${t('gapHint')}</p>
+  <div style="overflow-x:auto"><table><thead><tr>
+  <th>${t('th_school')}</th><th>${t('th_status')}</th><th>${t('th_hol')}</th><th>${t('th_self')}</th><th>${t('th_final')}</th>
+  <th>${t('th_gap')}</th><th>${t('th_level')}</th><th>${t('th_docs')}</th>${withAction?`<th>${t('th_action')}</th>`:''}
+  </tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function vSchools(){
+  document.getElementById('main').innerHTML=`<h2 class="pg">${t('nSchools')}</h2><p class="pgsub">${t('appSub')}</p>${schoolsTableHTML(true)}`;
+}
+
+/* ============ VIEW: Framework ============ */
+function vGoals(){
+  let html=`<h2 class="pg">${t('nGoals')}</h2><p class="pgsub">${t('goalsSub')}</p>
+  <div class="card"><h3>${t('holDomains')}</h3><div class="goal-list">
+  ${DOMAINS.map(d=>{
+    const ks=KPIS.filter(k=>k.d===d.id);
+    return `<div class="goal-box"><b>${d.ic} ${nm(d)} — ${d.w}%</b>
+    ${ks.map(k=>`<span>• ${nm(k)}</span><br>`).join('')}</div>`}).join('')}
+  </div></div>
+  <div class="card"><h3>${t('awardPillars')}</h3><div class="goal-list">
+  ${PILLARS.map(p=>{
+    const cs=CRITERIA.filter(c=>c.p===p.id);
+    return `<div class="goal-box"><b>🏅 ${nm(p)} — ${p.w}%</b>
+    ${cs.map(c=>`<span>• ${nm(c)} (${c.w}%)</span><br>`).join('')}</div>`}).join('')}
+  </div></div>
+  <div class="card"><h3>${t('stratGoals')}</h3><div class="goal-list">
+  ${GOALS.map(g=>{
+    const cs=CRITERIA.filter(c=>c.g===g.id);
+    return `<div class="goal-box"><b>🎯 ${nm(g)}</b>
+    ${cs.map(c=>`<span>• ${nm(c)}</span><br>`).join('')}</div>`}).join('')}
+  </div></div>`;
+  document.getElementById('main').innerHTML=html;
+}
+
+/* ============ CHARTS ============ */
+const F={family:"'Segoe UI',Tahoma,sans-serif"};
+function drawDomRadar(sch){
+  const c=document.getElementById('chDomRadar');if(!c)return;
+  charts.push(new Chart(c,{type:'radar',
+    data:{labels:DOMAINS.map(d=>nm(d)),datasets:[
+      {label:t('cycle'),data:DOMAINS.map(d=>domainScore(sch,d.id)??0),backgroundColor:'rgba(201,162,39,.25)',borderColor:'#c9a227',pointBackgroundColor:'#0d2137'},
+      {label:YEARS[2],data:DOMAINS.map(d=>domainScoreYear(sch,d.id,2)??0),backgroundColor:'rgba(37,99,168,.1)',borderColor:'#2563a8',borderDash:[5,4]}]},
+    options:{scales:{r:{min:0,max:100,ticks:{stepSize:20},pointLabels:{font:F}}},plugins:{legend:{labels:{font:F}}}}}));
+}
+function drawDomTrend(sch){
+  const c=document.getElementById('chDomTrend');if(!c)return;
+  const cols=['#c9a227','#2563a8','#7a3fa8','#189a63','#d98d06','#cf3f2c'];
+  charts.push(new Chart(c,{type:'line',
+    data:{labels:YEARS,datasets:DOMAINS.map((d,i)=>({label:nm(d),data:[0,1,2,3].map(y=>domainScoreYear(sch,d.id,y)),
+      borderColor:cols[i],backgroundColor:cols[i],tension:.3,pointRadius:3}))},
+    options:{scales:{y:{min:0,max:100,ticks:{font:F}},x:{ticks:{font:F}}},plugins:{legend:{labels:{font:F,boxWidth:12}}}}}));
+}
+function drawKpiTrend(sch){
+  const c=document.getElementById('chKpiTrend');if(!c)return;
+  const k=allKpisOf(sch).find(x=>x.id===state.trendKpi);if(!k)return;
+  const e=kpiEntry(sch,k);
+  charts.push(new Chart(c,{type:'line',
+    data:{labels:YEARS,datasets:[
+      {label:nm(k),data:e.vals,borderColor:'#0d2137',backgroundColor:'rgba(13,33,55,.08)',fill:true,tension:.3,pointRadius:5},
+      {label:t('th_target'),data:YEARS.map(()=>e.target),borderColor:'#c9a227',borderDash:[6,5],pointRadius:0}]},
+    options:{scales:{y:{ticks:{font:F}},x:{ticks:{font:F}}},plugins:{legend:{labels:{font:F}}}}}));
+}
+function drawDomBars(sch){
+  const c=document.getElementById('chDomBars');if(!c)return;
+  const vals=DOMAINS.map(d=>domainScore(sch,d.id)??0);
+  charts.push(new Chart(c,{type:'bar',
+    data:{labels:DOMAINS.map(d=>nm(d)),datasets:[{data:vals,borderRadius:7,
+      backgroundColor:vals.map(v=>v>=85?'#189a63':v>=70?'#d98d06':'#cf3f2c')}]},
+    options:{plugins:{legend:{display:false}},scales:{y:{min:0,max:100,ticks:{font:F}},x:{ticks:{font:F}}}}}));
+}
+function drawAwardVsHol(sch){
+  const c=document.getElementById('chAvH');if(!c)return;
+  charts.push(new Chart(c,{type:'bar',
+    data:{labels:[t('vs'),t('awardLbl')],datasets:[{data:[holisticIndex(sch)??0,weighted(sch,'assessor')??weighted(sch,'self')??0],
+      backgroundColor:['#0d2137','#c9a227'],borderRadius:8,barThickness:56}]},
+    options:{plugins:{legend:{display:false}},scales:{y:{min:0,max:100,ticks:{font:F}},x:{ticks:{font:F}}}}}));
+}
+function drawPillarRadar(sch){
+  const c=document.getElementById('chPRadar');if(!c)return;
+  const self=PILLARS.map(p=>pillarScore(sch,p.id,'self')??0);
+  const fin=PILLARS.map(p=>pillarScore(sch,p.id,'assessor'));
+  const ds=[{label:t('selfScore'),data:self,backgroundColor:'rgba(37,99,168,.15)',borderColor:'#2563a8'}];
+  if(fin.some(v=>v!=null))ds.push({label:t('assScore'),data:fin.map(v=>v??0),backgroundColor:'rgba(201,162,39,.25)',borderColor:'#c9a227'});
+  charts.push(new Chart(c,{type:'radar',data:{labels:PILLARS.map(p=>nm(p)),datasets:ds},
+    options:{scales:{r:{min:0,max:100,ticks:{stepSize:20},pointLabels:{font:F}}},plugins:{legend:{labels:{font:F}}}}}));
+}
+function drawRank(){
+  const c=document.getElementById('chRank');if(!c)return;
+  const es=Object.values(state.schools).map(s=>({n:nm(s),v:holisticIndex(s)??0})).sort((a,b)=>b.v-a.v);
+  charts.push(new Chart(c,{type:'bar',data:{labels:es.map(e=>e.n),
+    datasets:[{data:es.map(e=>e.v),borderRadius:6,backgroundColor:es.map(e=>e.v>=85?'#c9a227':e.v>=70?'#94a8c0':'#cdd6e0')}]},
+    options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{max:100,ticks:{font:F}},y:{ticks:{font:F}}}}}));
+}
+function drawNetRadar(){
+  const c=document.getElementById('chNetRadar');if(!c)return;
+  const avgs=DOMAINS.map(d=>{
+    const vals=Object.values(state.schools).map(s=>domainScore(s,d.id)).filter(v=>v!=null);
+    return vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0});
+  charts.push(new Chart(c,{type:'radar',data:{labels:DOMAINS.map(d=>nm(d)),
+    datasets:[{label:t('kAvgIdx'),data:avgs,backgroundColor:'rgba(201,162,39,.25)',borderColor:'#c9a227',pointBackgroundColor:'#0d2137'}]},
+    options:{scales:{r:{min:0,max:100,ticks:{stepSize:20},pointLabels:{font:F}}},plugins:{legend:{display:false}}}}));
+}
+function drawScatter(){
+  const c=document.getElementById('chScatter');if(!c)return;
+  const pts=Object.values(state.schools).map(s=>({x:holisticIndex(s)??0,y:weighted(s,'assessor')??weighted(s,'self')??0,n:nm(s)}));
+  charts.push(new Chart(c,{type:'scatter',
+    data:{datasets:[{data:pts,backgroundColor:'#c9a227',pointRadius:7,pointHoverRadius:9}]},
+    options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw.n}: ${ctx.raw.x} / ${ctx.raw.y}`}}},
+    scales:{x:{min:40,max:100,title:{display:true,text:t('th_hol'),font:F}},
+            y:{min:40,max:100,title:{display:true,text:t('th_final'),font:F}}}}}));
+}
+
+renderLogin();
+</script>
+</body>
+</html>
